@@ -34,7 +34,7 @@
     "@types/jest": "30.0.0",
     "@types/node": "24.19.5",
     "prettier": "3.10.3",
-    "ts-jest": "29.4.15",
+    "ts-jest": "29.4.16",
     "typescript": "5.9.3"
   }
 }
