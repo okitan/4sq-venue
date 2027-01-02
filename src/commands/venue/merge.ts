@@ -25,10 +25,9 @@ export async function handler({
   mergeeId,
   exec,
 }: Arguments<Extract<ReturnType<typeof builder>>>) {
-  const merger = (await foursquareClient.getVenue({ venueId: mergerId })).venue;
-  const mergee = (await foursquareClient.getVenue({ venueId: mergeeId })).venue;
-
   if (!exec) {
+    const merger = (await foursquareClient.getVenue({ venueId: mergerId })).venue;
+    const mergee = (await foursquareClient.getVenue({ venueId: mergeeId })).venue;
     console.log(`If you like to merge ${merger.name} with ${mergee.name}. try --exec`);
     return;
   }
