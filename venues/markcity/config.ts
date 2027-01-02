@@ -45,7 +45,7 @@ const config: Config = {
     ...["b1", "1f"].map(
       (i): ScrapeConfig => ({
         url: `https://www.tokyu-dept.co.jp/shibuya_foodshow/floor/${i}_smc.html`,
-        options: { waitUntil: "domcontentloaded", timeout: 60 * 1000 },
+        options: { waitUntil: "domcontentloaded" },
         venues: {
           ".list_shop li": {
             followLink: { selector: "a", property: "href" },
@@ -64,7 +64,7 @@ const config: Config = {
     // しぶちか
     {
       url: `https://www.tokyu-dept.co.jp/shibuya_foodshow/floor/b1_shibuchika.html`,
-      options: { waitUntil: "domcontentloaded", timeout: 60 * 1000 },
+      options: { waitUntil: "domcontentloaded" },
       venues: {
         ".list_shop li": {
           followLink: { selector: "a", property: "href" },
@@ -81,5 +81,6 @@ const config: Config = {
     },
   ],
 };
+
 
 export default config;
