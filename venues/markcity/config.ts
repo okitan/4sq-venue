@@ -45,11 +45,12 @@ const config: Config = {
     ...["b1", "1f"].map(
       (i): ScrapeConfig => ({
         url: `https://www.tokyu-dept.co.jp/shibuya_foodshow/floor/${i}_smc.html`,
+        options: { waitUntil: "domcontentloaded" },
         venues: {
-          ".list_shop li": {
+          '.list_shop li:has(> a[href*="brand_code"])': {
             followLink: { selector: "a", property: "href" },
-            name: { selector: ".heading_shop", modifier: nameModifier },
-            altName: { selector: ".heading_shop", modifier: altNameExtractor },
+            name: { selector: "xpath/.//h1[contains(@class,'shop__name')]/text()[normalize-space()]" },
+            altName: { selector: ".shop__name > span:not(.shop__logo)" },
             phone: {
               selector: "xpath/.//th[contains(text(), '電話番号')]/following-sibling::td",
               nullable: true,
@@ -63,11 +64,12 @@ const config: Config = {
     // しぶちか
     {
       url: `https://www.tokyu-dept.co.jp/shibuya_foodshow/floor/b1_shibuchika.html`,
+      options: { waitUntil: "domcontentloaded" },
       venues: {
-        ".list_shop li": {
+        '.list_shop li:has(> a[href*="brand_code"])': {
           followLink: { selector: "a", property: "href" },
-          name: { selector: ".heading_shop", modifier: nameModifier },
-          altName: { selector: ".heading_shop", modifier: altNameExtractor },
+          name: { selector: "xpath/.//h1[contains(@class,'shop__name')]/text()[normalize-space()]" },
+          altName: { selector: ".shop__name > span:not(.shop__logo)" },
           phone: {
             selector: "xpath/.//th[contains(text(), '電話番号')]/following-sibling::td",
             nullable: true,
@@ -80,13 +82,5 @@ const config: Config = {
   ],
 };
 
-function nameModifier(name: string) {
-  return name.replace(/[（\(].+[\)）]/, "").trim();
-}
-
-function altNameExtractor(name: string) {
-  const matched = name.match(/[（\(](.+)[\)）]/);
-  return matched ? matched[1].trim() : undefined;
-}
 
 export default config;
