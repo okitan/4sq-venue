@@ -7,11 +7,10 @@ const config: Config = {
   linker: {
     ignore: ["フレル・ウィズ", "自由が丘", "東急"],
   },
-  scraper: [1, 2, 3].map(
-    // Now there are no venues on 4th floor
+  scraper: [1, 2, 3, 4].map(
     (level): ScrapeConfig => {
       return {
-        url: `http://www.fullel.com/jiyugaoka/shopguide/?floor=${level}f`,
+        url: `https://www.fullel.com/jiyugaoka/floorguide/index_floor-${level}f.html`,
         venues: {
           ".shop-box": {
             followLink: { selector: "a", property: "href" },
