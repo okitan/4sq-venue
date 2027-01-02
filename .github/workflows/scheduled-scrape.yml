@@ -2,7 +2,7 @@ name: scheduled scrape
 
 on:
   schedule:
-    - cron: 0 0 * * * # 09:00 JST
+    - cron: '0 0 * * 1,4' # Mon and Thu, 09:00 JST
 
 jobs:
   scrape:
