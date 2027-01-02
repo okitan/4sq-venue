@@ -47,7 +47,7 @@ const config: Config = {
         url: `https://www.tokyu-dept.co.jp/shibuya_foodshow/floor/${i}_smc.html`,
         options: { waitUntil: "domcontentloaded" },
         venues: {
-          ".list_shop li:not(.list_category)": {
+          '.list_shop li:has(> a[href*="brand_code"])': {
             followLink: { selector: "a", property: "href" },
             name: { selector: "xpath/.//h1[contains(@class,'shop__name')]/text()[normalize-space()]" },
             altName: { selector: ".shop__name > span:not(.shop__logo)" },
@@ -66,7 +66,7 @@ const config: Config = {
       url: `https://www.tokyu-dept.co.jp/shibuya_foodshow/floor/b1_shibuchika.html`,
       options: { waitUntil: "domcontentloaded" },
       venues: {
-        ".list_shop li:not(.list_category)": {
+        '.list_shop li:has(> a[href*="brand_code"])': {
           followLink: { selector: "a", property: "href" },
           name: { selector: "xpath/.//h1[contains(@class,'shop__name')]/text()[normalize-space()]" },
           altName: { selector: ".shop__name > span:not(.shop__logo)" },
