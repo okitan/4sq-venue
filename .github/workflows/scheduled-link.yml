@@ -2,7 +2,7 @@ name: scheduled link
 
 on:
   schedule:
-    - cron: 0 9 * * * # 18:00 JST
+    - cron: '0 9 * * 1,4' # Mon and Thu, 18:00 JST
 
 jobs:
   link:
