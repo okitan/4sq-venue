@@ -48,8 +48,8 @@ const config: Config = {
         venues: {
           ".list_shop li": {
             followLink: { selector: "a", property: "href" },
-            name: { selector: ".heading_shop", modifier: nameModifier },
-            altName: { selector: ".heading_shop", modifier: altNameExtractor },
+            name: { selector: "xpath/.//h1[contains(@class,'shop__name')]/text()[normalize-space()]" },
+            altName: { selector: ".shop__name > span:not(.shop__logo)" },
             phone: {
               selector: "xpath/.//th[contains(text(), '電話番号')]/following-sibling::td",
               nullable: true,
@@ -66,8 +66,8 @@ const config: Config = {
       venues: {
         ".list_shop li": {
           followLink: { selector: "a", property: "href" },
-          name: { selector: ".heading_shop", modifier: nameModifier },
-          altName: { selector: ".heading_shop", modifier: altNameExtractor },
+          name: { selector: "xpath/.//h1[contains(@class,'shop__name')]/text()[normalize-space()]" },
+          altName: { selector: ".shop__name > span:not(.shop__logo)" },
           phone: {
             selector: "xpath/.//th[contains(text(), '電話番号')]/following-sibling::td",
             nullable: true,
@@ -79,14 +79,5 @@ const config: Config = {
     },
   ],
 };
-
-function nameModifier(name: string) {
-  return name.replace(/[（\(].+[\)）]/, "").trim();
-}
-
-function altNameExtractor(name: string) {
-  const matched = name.match(/[（\(](.+)[\)）]/);
-  return matched ? matched[1].trim() : undefined;
-}
 
 export default config;
