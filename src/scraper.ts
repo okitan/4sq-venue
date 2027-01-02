@@ -1,4 +1,4 @@
-import puppeteer, { type ElementHandle } from "puppeteer";
+import puppeteer, { TimeoutError, type ElementHandle, type Page, type WaitForOptions } from "puppeteer";
 
 import { phoneExtractor } from "./modifier.ts";
 import type { ScrapeConfig, ScrapePropertiesConfig, Selector } from "./types/config.ts";
@@ -16,6 +16,20 @@ export type ScrapedProperties = {
   [y in Unpacked<typeof numberProperties>]?: number;
 };
 
+// Some sites (e.g. tokyu-dept.co.jp) occasionally never respond to the
+// GitHub runner; waiting longer does not help, so retry a few times with a
+// capped per-attempt timeout instead.
+async function gotoWithRetry(page: Page, url: string, options?: WaitForOptions) {
+  const timeout = Math.min(options?.timeout ?? 30 * 1000, 20 * 1000);
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await page.goto(url, { ...options, timeout });
+    } catch (err) {
+      if (!(err instanceof TimeoutError) || attempt >= 3) throw err;
+    }
+  }
+}
+
 export async function scrape({
   url,
   options,
@@ -31,7 +45,7 @@ export async function scrape({
 
   try {
     const page = await browser.newPage();
-    await page.goto(url, options);
+    await gotoWithRetry(page, url, options);
 
     for (const [selector, { followLink, skip, ...properties }] of Object.entries(venues)) {
       const items = await page.$$(selector);
@@ -50,7 +64,7 @@ export async function scrape({
 
           const newPage = await browser.newPage();
           try {
-            await newPage.goto(subVenueUrl, options);
+            await gotoWithRetry(newPage, subVenueUrl, options);
             const body = await newPage.$("body");
             if (!body) throw new Error("no body found");
 
