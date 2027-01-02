@@ -53,9 +53,9 @@ const config: Config = {
       url: "https://www.tokyu-dept.co.jp/shinqs/brand_info/patekphilippe/index.html",
       venues: {
         body: {
-          name: { selector: ".logo_pp_authorized_retailer img", property: "alt" },
+          name: { selector: ".authorized_retailer_box_pp img", property: "alt" },
           url: "https://www.tokyu-dept.co.jp/shinqs/brand_info/patekphilippe/index.html",
-          phone: { selector: ".pp_tel_button", modifier: phoneExtractor },
+          phone: { selector: ".pp_contact_button_tel", modifier: phoneExtractor },
           level: 2,
         },
       },
@@ -63,7 +63,7 @@ const config: Config = {
     // Hikarie (no venues on 10F)
     ...[6, 7, 8, 9, 11].map((e): ScrapeConfig => {
       return {
-        url: `http://www.hikarie.jp/floormap/${e}F.html`,
+        url: `https://www.hikarie.jp/floorguide/floormap/?floor=${e}f`,
         venues: {
           "li.cmn-card02": {
             followLink: { selector: "a", property: "href" },
